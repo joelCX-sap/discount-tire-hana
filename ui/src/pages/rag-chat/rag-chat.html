@@ -1,0 +1,54 @@
+<div class="rag-chat-container">
+  <!-- Chatbot Container -->
+  <div class="chatbot-wrapper">
+    <!-- Chat Header -->
+    <div class="chat-header">
+      <div class="chat-header-content">
+        <div class="bot-avatar">
+          <img src="/images/discount.png" alt="Discount Tire" style="width: 70%; height: 70%; object-fit: contain;">
+        </div>
+        <div class="chat-header-text">
+          <ui5-title level="H3" style="margin: 0">SHOP FAQ Assistant</ui5-title>
+          <ui5-label style="color: #666; font-size: 0.875rem">Ask me anything about SHOP orders, returns, and inventory</ui5-label>
+        </div>
+      </div>
+      <ui5-button id="clear-chat-button" icon="delete" design="Transparent" tooltip="Clear chat history"></ui5-button>
+    </div>
+
+    <!-- Chat Messages Area -->
+    <div id="chat-messages" class="chat-messages">
+      <div class="welcome-message">
+        <div class="bot-avatar-large">
+          <img src="/images/discount.png" alt="Discount Tire">
+        </div>
+        <ui5-title level="H4" style="margin: 0.5rem 0">Welcome to SHOP FAQ Assistant!</ui5-title>
+        <ui5-label style="color: #666; text-align: center; display: block; margin-top: 0.5rem">
+          I can help you with questions about SHOP special orders, returns, BOPIS, inventory management, and more.
+        </ui5-label>
+        <div class="quick-questions">
+          <ui5-label style="font-weight: 600; display: block; margin: 1rem 0 0.5rem 0; color: #666">Quick questions to try:</ui5-label>
+          <ui5-button class="quick-question-btn" design="Transparent">How do I create a special order?</ui5-button>
+          <ui5-button class="quick-question-btn" design="Transparent">How do I process a return?</ui5-button>
+          <ui5-button class="quick-question-btn" design="Transparent">What is BOPIS?</ui5-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Input Area -->
+    <div class="chat-input-area">
+      <div class="input-wrapper">
+        <ui5-textarea 
+          id="question-input" 
+          class="chat-input"
+          rows="1" 
+          growing
+          max-height="120px"
+          placeholder="Type your question here..."></ui5-textarea>
+        <ui5-button id="ask-button" class="send-button" icon="paper-plane" design="Emphasized" tooltip="Send message (Ctrl+Enter)"></ui5-button>
+      </div>
+      <div class="input-hint">
+        <ui5-label style="font-size: 0.75rem; color: #666">Press Ctrl+Enter to send</ui5-label>
+      </div>
+    </div>
+  </div>
+</div>

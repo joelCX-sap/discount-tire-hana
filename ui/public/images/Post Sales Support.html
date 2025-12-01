@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:5173/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="ui5-shared-resources" content="">
+    <script type="module" src="./Post Sales Support_files/client"></script>
+
+    
+    <link rel="icon" type="image/svg+xml" href="http://localhost:5173/images/SAP_logo_square.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Sales Support</title>
+    <link rel="stylesheet" href="./Post Sales Support_files/style.css">
+    <style>
+      /* Hide entire app until JavaScript loads and UI5 components are ready */
+      #app {
+        opacity: 0;
+        transition: opacity 0s ease-in-out;
+      }
+
+      /* Show app when ready */
+      #app.ready {
+        opacity: 1;
+      }
+    </style>
+  <style type="text/css" data-vite-dev-id="/Users/joel/Documents/_AI4U-Fiori/Intel/ui/src/pages/login/login.css">/* Login Container - Full screen centered layout */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #D1EFFF 0%, #89D1FF 20%, #1B90FF 40%, #0070F2 60%, #002A86 80%, #00144A 100%);
+  padding: var(--sapSpaceLG);
+}
+
+/* Login Card */
+.login-card {
+  background: var(--sapBackgroundColorDefault);
+  border-radius: var(--sapBorderRadiusLarge);
+  box-shadow: var(--sapShadowLevel3);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--sapSpaceXXL);
+  animation: slideInUp 0.5s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Login Header */
+.login-header {
+  text-align: center;
+  margin-bottom: var(--sapSpaceXL);
+}
+
+.login-logo {
+  height: 60px;
+  margin-bottom: var(--sapSpaceLG);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.login-title {
+  color: var(--sapPrimaryTextColor) !important;
+  margin-bottom: var(--sapSpaceSM) !important;
+  font-weight: 300 !important;
+}
+
+.login-subtitle {
+  color: var(--sapSecondaryTextColor) !important;
+  display: block;
+  margin-top: var(--sapSpaceSM);
+}
+
+/* Login Form */
+.login-form {
+  margin-bottom: var(--sapSpaceLG);
+}
+
+.form-field {
+  margin-bottom: var(--sapSpaceLG);
+}
+
+.form-field ui5-label {
+  display: block;
+  margin-bottom: var(--sapSpaceSM);
+  color: var(--sapPrimaryTextColor) !important;
+  font-weight: 600 !important;
+}
+
+.form-field ui5-input {
+  width: 100%;
+  border-radius: var(--sapBorderRadius) !important;
+  transition: all 0.3s ease !important;
+}
+
+.form-field ui5-input:focus {
+  border-color: var(--sapBrandColor) !important;
+  box-shadow: 0 0 0 2px rgba(0, 112, 242, 0.2) !important;
+}
+
+.form-field ui5-input[value-state="Error"] {
+  border-color: var(--sapNegativeColor) !important;
+}
+
+.error-text {
+  color: var(--sapNegativeColor) !important;
+  font-size: 0.875rem !important;
+  margin-top: var(--sapSpaceXS);
+  display: block;
+  min-height: 1.2rem;
+}
+
+/* Login Button */
+.login-button {
+  width: 100%;
+  height: 3rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--sapBorderRadius) !important;
+  background: linear-gradient(135deg, var(--sapBrandColor) 0%, var(--sapHighlightColor) 100%) !important;
+  box-shadow: var(--sapShadowLevel1) !important;
+  transition: all 0.3s ease !important;
+  cursor: pointer;
+  margin-top: var(--sapSpaceLG);
+}
+
+.login-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--sapShadowLevel2) !important;
+}
+
+.login-button:active {
+  transform: translateY(0) !important;
+}
+
+/* Login Footer */
+.login-footer {
+  text-align: center;
+  padding-top: var(--sapSpaceLG);
+  border-top: 1px solid var(--sapBorderColor);
+}
+
+.footer-text {
+  color: var(--sapSecondaryTextColor) !important;
+  font-size: 0.875rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animations */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading State */
+.login-button[loading] {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.login-button[loading]::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  left: 50%;
+  margin-left: -8px;
+  margin-top: -8px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spinner 0.6s linear infinite;
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .login-card {
+    padding: var(--sapSpaceXL);
+    margin: var(--sapSpaceMD);
+  }
+
+  .login-logo {
+    height: 50px;
+  }
+
+  .login-title {
+    font-size: 1.5rem !important;
+  }
+}
+
+/* Message Strip Override for Login Page */
+#login-error {
+  border-radius: var(--sapBorderRadius) !important;
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-5px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+/* Focus visible enhancement */
+.login-form ui5-input:focus-visible {
+  outline: 2px solid var(--sapBrandColor);
+  outline-offset: 2px;
+}
+
+.login-button:focus-visible {
+  outline: 2px solid var(--sapBrandColor);
+  outline-offset: 2px;
+}
+</style></head>
+  <body><ui5-announcement-area><span class="ui5-invisiblemessage-polite" aria-live="polite" role="alert" style="position: absolute; clip: rect(1px, 1px, 1px, 1px); user-select: none; left: -1000px; top: -1000px; pointer-events: none;"></span><span class="ui5-invisiblemessage-assertive" aria-live="assertive" role="alert" style="position: absolute; clip: rect(1px, 1px, 1px, 1px); user-select: none; left: -1000px; top: -1000px; pointer-events: none;"></span></ui5-announcement-area>
+    <div id="app" class="ready">
+      <ui5-navigation-layout id="nl1" ui5-navigation-layout="" mode="Auto"><template shadowrootmode="open"><div class="ui5-nl-root"><header class="ui5-nl-header"><slot name="header"></slot></header><section class="ui5-nl-section"><aside class="ui5-nl-aside"><slot name="sideContent"></slot></aside><div class="ui5-nl-content"><slot></slot></div></section></div></template>
+        <ui5-shellbar slot="header" show-notifications="" show-product-switch="" ui5-shellbar="" data-sap-ui-fastnavgroup="true" breakpoint-size="S" desktop="" style="display: none;"><template shadowrootmode="open"><header class="ui5-shellbar-root" aria-label="Shell Bar" part="root"><div class="ui5-shellbar-overflow-container ui5-shellbar-overflow-container-left"><slot name="startButton"></slot><slot name="branding"></slot></div><div class="ui5-shellbar-overflow-container ui5-shellbar-overflow-container-right"><div class="ui5-shellbar-overflow-container-right-inner"><div class="ui5-shellbar-spacer"></div><div class="ui5-shellbar-overflow-container-right-child" role="toolbar"><ui5-button id="ui5wc_2-item-2" class="ui5-shellbar-button ui5-shellbar-bell-button ui5-shellbar-items-for-arrow-nav" data-ui5-text="Notifications" data-ui5-stable="notifications" ui5-button="" design="Default" icon="sap-icon://bell" tooltip="0 Notifications" type="Button" accessible-role="Button" icon-only="" has-icon="" loading-delay="1000" desktop=""><template shadowrootmode="open" shadowrootdelegatesfocus><button type="button" class="ui5-button-root" data-sap-focus-ref="true" tabindex="0" aria-label="" part="button" role="button" title="0 Notifications"><ui5-icon class="ui5-button-icon" part="icon" ui5-icon="" design="Default" name="sap-icon://bell" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" viewBox="0 0 512 512" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g role="presentation"><path d="M475 374q5 7 5 16 0 11-7 18.5t-18 7.5H334q-5 27-27 45.5T256 480t-51-18.5-27-45.5H58q-11 0-18.5-7.5T32 390q0-10 6-16 1-1 8-9.5T61 341t14.5-35.5T82 260v-20q0-100 45-154t129-54 129.5 54T431 240v20q0 25 6.5 45.5T452 341t15 23.5 8 9.5zm-69-9q-11-20-19-46.5t-8-58.5v-20q0-32-5.5-60t-20-50-38-34.5T256 83t-59.5 12.5-38 34.5-20 50-5.5 60v20q0 32-8 58.5T106 365h300z"></path></g></svg></template></ui5-icon><span id="ui5wc_8-content" class="ui5-button-text"><bdi><slot></slot></bdi></span></button></template></ui5-button></div></div></div><ui5-button id="ui5wc_2-item-5" class="ui5-shellbar-button ui5-shellbar-overflow-button ui5-shellbar-items-for-arrow-nav ui5-shellbar-hidden-button" data-ui5-stable="overflow" ui5-button="" design="Default" icon="sap-icon://overflow" tooltip="More" type="Button" accessible-role="Button" icon-only="" has-icon="" loading-delay="1000" desktop=""><template shadowrootmode="open" shadowrootdelegatesfocus><button type="button" class="ui5-button-root" data-sap-focus-ref="true" tabindex="0" aria-expanded="false" aria-haspopup="menu" aria-label="" part="button" role="button" title="More"><ui5-icon class="ui5-button-icon" part="icon" ui5-icon="" design="Default" name="sap-icon://overflow" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" viewBox="0 0 512 512" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" aria-label="More"><g role="presentation"><path d="M64 192q26 0 45 19t19 45-19 45-45 19-45-19-19-45 19-45 45-19zm192 0q26 0 45 19t19 45-19 45-45 19-45-19-19-45 19-45 45-19zm192 0q26 0 45 19t19 45-19 45-45 19-45-19-19-45 19-45 45-19z"></path></g></svg></template></ui5-icon><span id="ui5wc_9-content" class="ui5-button-text"><bdi><slot></slot></bdi></span></button></template></ui5-button><ui5-button data-profile-btn="true" id="ui5wc_2-item-3" class="ui5-shellbar-button ui5-shellbar-image-button ui5-shellbar-no-overflow-button ui5-shellbar-items-for-arrow-nav" aria-haspopup="dialog" data-ui5-stable="profile" ui5-button="" design="Default" tooltip="Profile" type="Button" accessible-role="Button" loading-delay="1000" desktop=""><template shadowrootmode="open" shadowrootdelegatesfocus><button type="button" class="ui5-button-root" data-sap-focus-ref="true" tabindex="0" aria-label="" part="button" role="button" title="Profile"><span id="ui5wc_13-content" class="ui5-button-text"><bdi><slot></slot></bdi></span></button></template><slot name="profile"></slot></ui5-button><ui5-button id="ui5wc_2-item-4" class="ui5-shellbar-no-overflow-button ui5-shellbar-button ui5-shellbar-button-product-switch ui5-shellbar-items-for-arrow-nav" data-ui5-text="Product Switch" aria-label="Product Switcher" aria-haspopup="dialog" data-ui5-stable="product-switch" ui5-button="" design="Default" icon="sap-icon://grid" tooltip="Products" type="Button" accessible-role="Button" icon-only="" has-icon="" loading-delay="1000" desktop=""><template shadowrootmode="open" shadowrootdelegatesfocus><button type="button" class="ui5-button-root" data-sap-focus-ref="true" tabindex="0" aria-label="" part="button" role="button" title="Products"><ui5-icon class="ui5-button-icon" part="icon" ui5-icon="" design="Default" name="sap-icon://grid" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" viewBox="0 0 512 512" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g role="presentation"><path d="M80 128q-20 0-34-14T32 80t14-34 34-14 34 14 14 34-14 34-34 14zm176 0q-20 0-34-14t-14-34 14-34 34-14 34 14 14 34-14 34-34 14zm176 0q-20 0-34-14t-14-34 14-34 34-14 34 14 14 34-14 34-34 14zM80 208q20 0 34 14t14 34-14 34-34 14-34-14-14-34 14-34 34-14zm176 0q20 0 34 14t14 34-14 34-34 14-34-14-14-34 14-34 34-14zm176 0q20 0 34 14t14 34-14 34-34 14-34-14-14-34 14-34 34-14zM80 384q20 0 34 14t14 34-14 34-34 14-34-14-14-34 14-34 34-14zm176 0q20 0 34 14t14 34-14 34-34 14-34-14-14-34 14-34 34-14zm176 0q20 0 34 14t14 34-14 34-34 14-34-14-14-34 14-34 34-14z"></path></g></svg></template></ui5-icon><span id="ui5wc_10-content" class="ui5-button-text"><bdi><slot></slot></bdi></span></button></template></ui5-button></header><ui5-popover class="ui5-shellbar-menu-popover" ui5-popover="" accessible-role="Dialog" prevent-initial-focus="" on-desktop="" placement="Bottom" horizontal-align="Center" vertical-align="Center" hide-arrow="" actual-placement="End" popover="manual" desktop="" tabindex="-1" data-sap-ui-fastnavgroup-container="true" media-range="S"><template shadowrootmode="open"><div class="ui5-block-layer"></div><section root-element="true" class="ui5-popup-root ui5-popover-root" role="dialog" aria-describedby="" aria-modal="true"><span class="first-fe" data-ui5-focus-trap="true" role="none" tabindex="0"></span><span class="ui5-popover-arrow" style="transform: translate(0px, 0px);"></span><div class="ui5-popup-content" part="content"><slot></slot></div><span class="last-fe" data-ui5-focus-trap="true" role="none" tabindex="0"></span></section></template><ui5-list ui5-list="" data-sap-ui-fastnavgroup="true" selection-mode="Single" separators="None" growing="None" loading-delay="1000" accessible-role="List" media-range="S" _in-viewport=""><template shadowrootmode="open"><div class="ui5-list-root"><ui5-busy-indicator id="ui5wc_14-busyIndicator" class="ui5-list-busy-indicator" ui5-busy-indicator="" size="M" delay="1000" text-placement="Bottom" desktop=""><template shadowrootmode="open"><div class="ui5-busy-indicator-root"><slot></slot></div></template><div class="ui5-list-scroll-container"><span id="ui5wc_14-modeLabel" class="ui5-hidden-text"></span><ul id="ui5wc_14-listUl" class="ui5-list-ul" role="list" aria-labelledby="ui5wc_14-modeLabel" aria-description=""><slot></slot></ul><span tabindex="-1" aria-hidden="true" class="ui5-list-end-marker"></span></div><ui5-drop-indicator ui5-drop-indicator="" placement="Before" orientation="Horizontal" style="display: none;"><template shadowrootmode="open"><div class="ui5-di-needle"></div></template></ui5-drop-indicator></ui5-busy-indicator></div></template><slot name="menuItems"></slot></ui5-list></ui5-popover><ui5-popover class="ui5-shellbar-overflow-popover" ui5-popover="" accessible-role="Dialog" prevent-initial-focus="" on-desktop="" placement="Bottom" horizontal-align="End" vertical-align="Center" hide-arrow="" actual-placement="End" popover="manual" desktop="" tabindex="-1" data-sap-ui-fastnavgroup-container="true" media-range="S"><template shadowrootmode="open"><div class="ui5-block-layer"></div><section root-element="true" class="ui5-popup-root ui5-popover-root" role="dialog" aria-describedby="" aria-modal="true"><span class="first-fe" data-ui5-focus-trap="true" role="none" tabindex="0"></span><span class="ui5-popover-arrow" style="transform: translate(0px, 0px);"></span><div class="ui5-popup-content" part="content"><slot></slot></div><span class="last-fe" data-ui5-focus-trap="true" role="none" tabindex="0"></span></section></template><ui5-list ui5-list="" data-sap-ui-fastnavgroup="true" selection-mode="None" separators="None" growing="None" loading-delay="1000" accessible-role="List" media-range="S" _in-viewport=""><template shadowrootmode="open"><div class="ui5-list-root"><ui5-busy-indicator id="ui5wc_11-busyIndicator" class="ui5-list-busy-indicator" ui5-busy-indicator="" size="M" delay="1000" text-placement="Bottom" desktop=""><template shadowrootmode="open"><div class="ui5-busy-indicator-root"><slot></slot></div></template><div class="ui5-list-scroll-container"><span id="ui5wc_11-modeLabel" class="ui5-hidden-text"></span><ul id="ui5wc_11-listUl" class="ui5-list-ul" role="list" aria-description=""><slot></slot></ul><span tabindex="-1" aria-hidden="true" class="ui5-list-end-marker"></span></div><ui5-drop-indicator ui5-drop-indicator="" placement="Before" orientation="Horizontal" style="display: none;"><template shadowrootmode="open"><div class="ui5-di-needle"></div></template></ui5-drop-indicator></ui5-busy-indicator></div></template></ui5-list></ui5-popover></template>
+          <ui5-button icon="menu2" slot="startButton" id="startButton" ui5-button="" design="Default" type="Button" accessible-role="Button" icon-only="" has-icon="" loading-delay="1000" desktop=""><template shadowrootmode="open" shadowrootdelegatesfocus><button type="button" class="ui5-button-root" data-sap-focus-ref="true" tabindex="0" aria-label="" part="button" role="button"><ui5-icon class="ui5-button-icon" part="icon" ui5-icon="" design="Default" name="menu2" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g role="presentation"><path d="M486 115H26q-11 0-18.5-7T0 90t7.5-18.5T26 64h460q11 0 18.5 7.5T512 90t-7.5 18-18.5 7zm0 167H26q-11 0-18.5-7.5T0 256t7.5-18.5T26 230h460q11 0 18.5 7.5T512 256t-7.5 18.5T486 282zm0 166H26q-11 0-18.5-7.5T0 422t7.5-18 18.5-7h460q11 0 18.5 7t7.5 18-7.5 18.5T486 448z"></path></g></svg></template></ui5-icon><span id="ui5wc_1-content" class="ui5-button-text"><bdi><slot></slot></bdi></span></button></template></ui5-button>
+          <ui5-shellbar-branding slot="branding" ui5-shellbar-branding="" _is-sbreak-point=""><template shadowrootmode="open"><a class="ui5-shellbar-branding-root" role="button" tabindex="0"><span class="ui5-shellbar-logo"><slot name="logo"></slot></span></a></template>
+            Post Sales Support
+            <img slot="logo" src="./Post Sales Support_files/SAP_logo.svg">
+          </ui5-shellbar-branding>
+          <ui5-avatar slot="profile" initials="SU" ui5-avatar="" fallback-icon="employee" shape="Circle" size="S" color-scheme="Auto" _color-scheme="Auto" desktop=""><template shadowrootmode="open"><div class="ui5-avatar-root" data-sap-focus-ref="true" role="img" aria-label="Avatar SU"><span class="ui5-avatar-initials">SU</span><ui5-icon class="ui5-avatar-icon ui5-avatar-icon-fallback ui5-avatar-fallback-icon-hidden" ui5-icon="" design="Default" name="employee" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" viewBox="0 0 512 512" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g role="presentation"><path d="M342 255q48 23 77 67.5t29 99.5v32q0 11-7.5 18.5T422 480H90q-11 0-18.5-7.5T64 454v-32q0-55 29-99.5t77-67.5l-4-5q-19-17-28.5-40.5T128 160q0-27 10-50t27.5-40.5 41-27.5T256 32t49.5 10.5 41 28T374 111t10 49q0 27-11 52t-31 43zm-163-95q0 32 22.5 54.5T256 237t54.5-22.5T333 160t-22.5-54.5T256 83t-54.5 22.5T179 160zm51 181l-25-15q-13-7-13-19v-6q-34 17-55.5 49T115 422v7h115v-88zm167 81q0-40-21-72t-56-49v6q0 12-13 19l-26 15v88h116v-7zm-71-70q11 0 18.5 7.5T352 378t-7.5 18-18.5 7h-12q-11 0-18.5-7t-7.5-18 7.5-18.5T314 352h12z"></path></g></svg></template></ui5-icon><slot name="badge"></slot></div></template></ui5-avatar>
+        </ui5-shellbar>
+
+        <ui5-side-navigation id="sn1" slot="sideContent" ui5-side-navigation="" data-sap-ui-fastnavgroup="true" style="display: none;"><template shadowrootmode="open"><nav class="ui5-sn-root"><ul role="tree" class="ui5-sn-list ui5-sn-flexible" aria-roledescription="Navigation List Tree" aria-label="Primary Navigation Menu"><slot></slot></ul><div role="separator" class="ui5-sn-spacer"></div><ul role="tree" class="ui5-sn-list ui5-sn-fixed" aria-roledescription="Navigation List Tree" aria-label="Footer Navigation Menu"><slot name="fixedItems"></slot></ul></nav><ui5-navigation-menu id="ui5wc_7-side-navigation-overflow-menu" class="ui5-side-navigation-popover ui5-side-navigation-overflow-menu" ui5-navigation-menu="" horizontal-align="Start" loading-delay="1000"><template shadowrootmode="open"><ui5-responsive-popover id="ui5wc_12-navigation-menu-rp" class="ui5-menu-rp ui5-navigation-menu" ui5-responsive-popover="" accessible-name-ref="ui5wc_12-navigationMenuPopoverText" accessible-role="Dialog" prevent-initial-focus="" on-desktop="" placement="End" horizontal-align="Center" vertical-align="Center" hide-arrow="" actual-placement="End" popover="manual" desktop="" tabindex="-1" data-sap-ui-fastnavgroup-container="true" media-range="S"><template shadowrootmode="open"><div class="ui5-block-layer"></div><section root-element="true" class="ui5-popup-root ui5-popover-root" role="dialog" aria-describedby="" aria-modal="true" aria-label="Navigation"><span class="first-fe" data-ui5-focus-trap="true" role="none" tabindex="0"></span><span class="ui5-popover-arrow" style="transform: translate(0px, 0px);"></span><div class="ui5-popup-content" part="content"><slot></slot></div><span class="last-fe" data-ui5-focus-trap="true" role="none" tabindex="0"></span></section></template><span id="ui5wc_12-navigationMenuPopoverText" class="ui5-hidden-text">Navigation</span><div id="ui5wc_12-menu-main" class="ui5-navigation-menu-main"></div></ui5-responsive-popover></template></ui5-navigation-menu><ui5-responsive-popover class="ui5-side-navigation-popover" ui5-responsive-popover="" accessible-name-ref="ui5wc_7-sideNavigationPopoverText" accessible-role="Dialog" on-desktop="" placement="End" horizontal-align="Center" vertical-align="Top" actual-placement="End" popover="manual" desktop="" tabindex="-1" data-sap-ui-fastnavgroup-container="true" media-range="S"><template shadowrootmode="open"><div class="ui5-block-layer"></div><section root-element="true" class="ui5-popup-root ui5-popover-root" role="dialog" aria-describedby="" aria-modal="true" aria-label=""><span class="first-fe" data-ui5-focus-trap="true" role="none" tabindex="0"></span><span class="ui5-popover-arrow" style="transform: translate(0px, 0px);"></span><div class="ui5-popup-content" part="content"><slot></slot></div><span class="last-fe" data-ui5-focus-trap="true" role="none" tabindex="0"></span></section></template></ui5-responsive-popover></template>
+          <!-- Items -->
+          <ui5-side-navigation-item text="Support Chat" href="/rag-chat" icon="discussion" ui5-side-navigation-item="" design="Default" desktop=""><template shadowrootmode="open"><li id="ui5wc_3" class="ui5-sn-list-li" role="none"><a id="ui5wc_3" data-sap-focus-ref="true" class="ui5-sn-item ui5-sn-item-level1 " role="treeitem" tabindex="0" aria-disabled="false" href="http://localhost:5173/rag-chat"><ui5-icon class="ui5-sn-item-icon" ui5-icon="" design="Default" name="discussion" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g role="presentation"><path d="M0 390V90q0-38 26-64T90 0h204q38 0 64 26t26 64v128q0 37-26 63t-64 26H139L44 408q-8 8-18 8t-18-7-8-19zM90 51q-17 0-28 11T51 90v236l58-62q8-8 19-8h166q17 0 28-11t11-27V90q0-17-11-28t-28-11H90zm378 453l-95-101H186q-11 0-18.5-7t-7.5-18 7.5-18.5T186 352h198q11 0 19 8l58 62V186q0-11 7-18.5t18-7.5 18.5 7.5T512 186v300q0 12-8 19t-18 7q-11 0-18-8z"></path></g></svg></template></ui5-icon><div class="ui5-sn-item-text">Support Chat</div></a></li></template></ui5-side-navigation-item>
+          
+          <!-- Fixed Items -->
+          <ui5-side-navigation-item slot="fixedItems" text="SAP Documentation" href="https://help.sap.com/" target="_blank" unselectable="" icon="document" ui5-side-navigation-item="" design="Default" desktop=""><template shadowrootmode="open"><li id="ui5wc_4" class="ui5-sn-list-li" role="none"><a id="ui5wc_4" data-sap-focus-ref="true" class="ui5-sn-item ui5-sn-item-level1 " role="treeitem" tabindex="0" aria-disabled="false" href="https://help.sap.com/" target="_blank"><ui5-icon class="ui5-sn-item-icon" ui5-icon="" design="Default" name="document" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g role="presentation"><path d="M422 0q11 0 18.5 7.5T448 26v460q0 11-7.5 18.5T422 512H90q-11 0-18.5-7.5T64 486V192q0-10 6-17L213 9q6-9 19-9h190zm-25 51H244l-20 24v66q0 21-15 36t-36 15h-50l-8 9v260h282V51z"></path></g></svg></template></ui5-icon><div class="ui5-sn-item-text">SAP Documentation</div><ui5-icon class="ui5-sn-item-external-link-icon" ui5-icon="" design="Default" name="arrow-right" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" viewBox="0 0 512 512" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g role="presentation"><path d="M331 409q-7 7-17 7-11 0-18.5-7.5T288 390q0-10 8-18l95-90H58q-11 0-18.5-7.5T32 256t7.5-18.5T58 230h333l-95-90q-8-8-8-18 0-11 7.5-18.5T314 96q10 0 17 7l141 134q8 8 8 19 0 12-8 18z"></path></g></svg></template></ui5-icon></a></li></template></ui5-side-navigation-item>
+          <ui5-side-navigation-item slot="fixedItems" text="SAP BTP" href="https://www.sap.com/products/technology-platform.html" target="_blank" unselectable="" icon="cloud" ui5-side-navigation-item="" design="Default" desktop=""><template shadowrootmode="open"><li id="ui5wc_5" class="ui5-sn-list-li" role="none"><a id="ui5wc_5" data-sap-focus-ref="true" class="ui5-sn-item ui5-sn-item-level1 " role="treeitem" tabindex="-1" aria-disabled="false" href="https://www.sap.com/products/technology-platform.html" target="_blank"><ui5-icon class="ui5-sn-item-icon" ui5-icon="" design="Default" name="cloud" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g role="presentation"><path d="M379 448H113q-23 0-43.5-9t-36-24.5-24.5-36T0 335q0-21 7.5-40T28 261.5 58.5 237 96 224q0-32 12-61t33-51 49.5-35T251 64q47 0 87 27.5t57 72.5q25 4 46.5 17t37 31.5T503 255t9 50q0 35-16.5 66.5T450 423q-31 25-71 25zM113 274q-26 0-44 18t-18 43q0 26 18 44t44 18h266q17 0 31.5-8.5t26-22.5 18-31 6.5-34-6.5-32.5T437 241t-25.5-19-30.5-8q-26-1-32-28-8-29-35.5-50T250 115q-43 0-73 30.5T147 222v22q0 12-6 21t-20 9h-8z"></path></g></svg></template></ui5-icon><div class="ui5-sn-item-text">SAP BTP</div><ui5-icon class="ui5-sn-item-external-link-icon" ui5-icon="" design="Default" name="arrow-right" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" viewBox="0 0 512 512" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g role="presentation"><path d="M331 409q-7 7-17 7-11 0-18.5-7.5T288 390q0-10 8-18l95-90H58q-11 0-18.5-7.5T32 256t7.5-18.5T58 230h333l-95-90q-8-8-8-18 0-11 7.5-18.5T314 96q10 0 17 7l141 134q8 8 8 19 0 12-8 18z"></path></g></svg></template></ui5-icon></a></li></template></ui5-side-navigation-item>
+          <ui5-side-navigation-item slot="fixedItems" text="Support" href="https://support.sap.com/" target="_blank" unselectable="" icon="sys-help" ui5-side-navigation-item="" design="Default" desktop=""><template shadowrootmode="open"><li id="ui5wc_6" class="ui5-sn-list-li" role="none"><a id="ui5wc_6" data-sap-focus-ref="true" class="ui5-sn-item ui5-sn-item-level1 " role="treeitem" tabindex="-1" aria-disabled="false" href="https://support.sap.com/" target="_blank"><ui5-icon class="ui5-sn-item-icon" ui5-icon="" design="Default" name="sys-help" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" dir="ltr" viewBox="0 0 512 512"><g role="presentation"><path d="M256 0q53 0 99.5 20T437 75t55 81.5 20 99.5-20 99.5-55 81.5-81.5 55-99.5 20-99.5-20T75 437t-55-81.5T0 256t20-99.5T75 75t81.5-55T256 0zm0 461q42 0 79.5-16.5t65-44 44-65T461 256t-16.5-79.5-44-65-65-44T256 51t-79 16-65 44-44.5 65.5T51 256t16 79 44 65 65.5 44.5T256 461zm0-365q40 0 68 28t28 68q0 33-20 58.5T282 284v10q0 11-7.5 18.5T256 320t-18.5-7.5T230 294v-32q0-11 8-18t21-7q17 0 29.5-13t12.5-32-13-32-32-13-32 12.5-13 29.5q0 13-7 21t-18 8-18.5-9-7.5-26 7.5-32.5T188 123t30.5-19.5T256 96zm0 256q14 0 23 9t9 23-9 23-23 9-23-9-9-23 9-23 23-9z"></path></g></svg></template></ui5-icon><div class="ui5-sn-item-text">Support</div><ui5-icon class="ui5-sn-item-external-link-icon" ui5-icon="" design="Default" name="arrow-right" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" viewBox="0 0 512 512" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g role="presentation"><path d="M331 409q-7 7-17 7-11 0-18.5-7.5T288 390q0-10 8-18l95-90H58q-11 0-18.5-7.5T32 256t7.5-18.5T58 230h333l-95-90q-8-8-8-18 0-11 7.5-18.5T314 96q10 0 17 7l141 134q8 8 8 19 0 12-8 18z"></path></g></svg></template></ui5-icon></a></li></template></ui5-side-navigation-item>
+        </ui5-side-navigation>
+
+        <div class="content" style="opacity: 1;"><div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <img src="./Post Sales Support_files/SAP_logo.svg" alt="SAP Logo" class="login-logo">
+      <ui5-title level="H2" class="login-title" ui5-title="" wrapping-type="Normal" size="H5"><template shadowrootmode="open"><h2 class="ui5-title-root"><span id="ui5wc_15-inner"><slot></slot></span></h2></template>Intel Post Sales Support</ui5-title>
+      <ui5-text class="login-subtitle" ui5-text="" max-lines="Infinity" empty-indicator-mode="Off" style="--_ui5-v2-13-3_text_max_lines: Infinity;"><template shadowrootmode="open"><span><slot></slot></span></template>Enter your credentials to continue</ui5-text>
+    </div>
+    
+    <div class="login-form">
+      <div class="form-field">
+        <ui5-label for="username" required="" ui5-label="" wrapping-type="Normal"><template shadowrootmode="open"><label class="ui5-label-root"><span class="ui5-label-text-wrapper"><slot></slot></span><span aria-hidden="true" class="ui5-label-required-colon" data-ui5-colon=":"></span></label></template>Username</ui5-label>
+        <ui5-input id="username" placeholder="Enter your username" value-state="None" ui5-input="" type="Text" value="" _input-width="420" focused="" style="--_ui5-v2-13-3-input-icons-count: 0;"><template shadowrootmode="open"><div class="ui5-input-root ui5-input-focusable-element" part="root"><div class="ui5-input-content"><input id="inner" part="input" class="ui5-input-inner" type="text" inner-input="true" placeholder="Enter your username" aria-required="false" autocomplete="off" data-sap-focus-ref="true" aria-label="Username"><div class="ui5-input-value-state-icon"></div></div></div></template></ui5-input>
+        <ui5-text id="username-error" class="error-text" ui5-text="" max-lines="Infinity" empty-indicator-mode="Off" style="--_ui5-v2-13-3_text_max_lines: Infinity;"><template shadowrootmode="open"><span><slot></slot></span></template></ui5-text>
+      </div>
+      
+      <div class="form-field">
+        <ui5-label for="password" required="" ui5-label="" wrapping-type="Normal"><template shadowrootmode="open"><label class="ui5-label-root"><span class="ui5-label-text-wrapper"><slot></slot></span><span aria-hidden="true" class="ui5-label-required-colon" data-ui5-colon=":"></span></label></template>Password</ui5-label>
+        <ui5-input id="password" type="Password" placeholder="Enter your password" value-state="None" ui5-input="" value="" _input-width="420" style="--_ui5-v2-13-3-input-icons-count: 0;"><template shadowrootmode="open"><div class="ui5-input-root ui5-input-focusable-element" part="root"><div class="ui5-input-content"><input id="inner" part="input" class="ui5-input-inner" type="password" inner-input="true" placeholder="Enter your password" aria-required="false" autocomplete="off" data-sap-focus-ref="true" aria-label="Password"><div class="ui5-input-value-state-icon"></div></div></div></template></ui5-input>
+        <ui5-text id="password-error" class="error-text" ui5-text="" max-lines="Infinity" empty-indicator-mode="Off" style="--_ui5-v2-13-3_text_max_lines: Infinity;"><template shadowrootmode="open"><span><slot></slot></span></template></ui5-text>
+      </div>
+      
+      <ui5-message-strip id="login-error" design="Negative" hide-close-button="" style="display: none; margin-bottom: 1rem;" ui5-message-strip="" color-scheme="1"><template shadowrootmode="open"><div id="ui5wc_16" class="ui5-message-strip-root ui5-message-strip-root-hide-close-button ui5-message-strip-root--negative" role="note" aria-labelledby="hidden-text content-text"><div class="ui5-message-strip-icon-wrapper" aria-hidden="true"><ui5-icon class="ui5-message-strip-icon" ui5-icon="" design="Default" name="error" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" viewBox="0 0 512 512" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" aria-label="Error"><g role="presentation"><path d="M256 0q53 0 99.5 20T437 75t55 81.5 20 99.5-20 99.5-55 81.5-81.5 55-99.5 20-99.5-20T75 437t-55-81.5T0 256t20-99.5T75 75t81.5-55T256 0zm45 256l74-73q9-11 9-23 0-13-9.5-22.5T352 128q-12 0-23 9l-73 74-73-74q-10-9-23-9t-22.5 9.5T128 160q0 12 9 23l74 73-74 73q-9 10-9 23t9.5 22.5T160 384t23-9l73-74 73 74q11 9 23 9 13 0 22.5-9.5T384 352t-9-23z"></path></g></svg></template></ui5-icon></div><span class="ui5-hidden-text" id="hidden-text">Error Information Bar </span><span class="ui5-message-strip-text" id="content-text"><slot></slot></span></div></template>
+        Incorrect username or password. Please try again.
+      </ui5-message-strip>
+      
+      <ui5-button id="login-button" design="Emphasized" class="login-button" ui5-button="" type="Button" accessible-role="Button" loading-delay="1000" desktop=""><template shadowrootmode="open" shadowrootdelegatesfocus><button type="button" class="ui5-button-root" data-sap-focus-ref="true" tabindex="0" aria-label="Emphasized" part="button" role="button"><span id="ui5wc_17-content" class="ui5-button-text"><bdi><slot></slot></bdi></span></button></template>
+        Sign In
+      </ui5-button>
+    </div>
+    
+    <div class="login-footer">
+      <ui5-text class="footer-text" ui5-text="" max-lines="Infinity" empty-indicator-mode="Off" style="--_ui5-v2-13-3_text_max_lines: Infinity;"><template shadowrootmode="open"><span><slot></slot></span></template>
+        Demo users: john.doe / sap123, jane.smith / sapl456, mike.wilson / sap789
+      </ui5-text>
+      <ui5-text class="footer-text" style="margin-top: 0.5rem; --_ui5-v2-13-3_text_max_lines: Infinity;" ui5-text="" max-lines="Infinity" empty-indicator-mode="Off"><template shadowrootmode="open"><span><slot></slot></span></template>
+        <ui5-icon name="locked" style="margin-right: 0.5rem;" ui5-icon="" design="Default" mode="Decorative" desktop=""><template shadowrootmode="open"><svg class="ui5-icon-root" part="root" viewBox="0 0 512 512" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g role="presentation"><path d="M384 224q26 4 45 25t19 48v142q0 30-21.5 51.5T375 512H137q-30 0-51.5-21.5T64 439V297q0-29 18-50t46-23v-96q0-27 10-50t27.5-40.5 41-27.5T256 0q27 0 50 10t40.5 27.5T374 78t10 50v96zM256 51q-32 0-54.5 22.5T179 128v96h154v-96q0-32-22.5-54.5T256 51zm141 246q0-9-6.5-15.5T375 275H137q-22 0-22 22v142q0 9 6.5 15.5T137 461h238q9 0 15.5-6.5T397 439V297zm-141 23q20 0 34 14t14 34-14 34-34 14-34-14-14-34 14-34 34-14z"></path></g></svg></template></ui5-icon>
+        Secure connection
+      </ui5-text>
+    </div>
+  </div>
+</div>
+</div>
+      </ui5-navigation-layout>
+    </div>
+
+    <script type="module" src="./Post Sales Support_files/main.js"></script>
+  
+
+</body></html>

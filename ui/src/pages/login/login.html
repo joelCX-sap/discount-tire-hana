@@ -1,0 +1,56 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <img src="/images/SAP_logo.svg" alt="SAP Logo" class="login-logo" />
+      <ui5-title level="H2" class="login-title">Discount Tire FAQ Support</ui5-title>
+      <ui5-text class="login-subtitle">Enter your credentials to continue</ui5-text>
+    </div>
+    
+    <div class="login-form">
+      <div class="form-field">
+        <ui5-label for="username" required>Username</ui5-label>
+        <ui5-input 
+          id="username" 
+          placeholder="Enter your username"
+          value-state="None"
+        ></ui5-input>
+        <ui5-text id="username-error" class="error-text"></ui5-text>
+      </div>
+      
+      <div class="form-field">
+        <ui5-label for="password" required>Password</ui5-label>
+        <ui5-input 
+          id="password" 
+          type="Password"
+          placeholder="Enter your password"
+          value-state="None"
+        ></ui5-input>
+        <ui5-text id="password-error" class="error-text"></ui5-text>
+      </div>
+      
+      <ui5-message-strip 
+        id="login-error" 
+        design="Negative" 
+        hide-close-button
+        style="display: none; margin-bottom: 1rem;"
+      >
+        Incorrect username or password. Please try again.
+      </ui5-message-strip>
+      
+      <ui5-button 
+        id="login-button" 
+        design="Emphasized" 
+        class="login-button"
+      >
+        Sign In
+      </ui5-button>
+    </div>
+    
+    <div class="login-footer">
+      <ui5-text class="footer-text">
+        <ui5-icon name="locked" style="margin-right: 0.5rem;"></ui5-icon>
+        Secure connection
+      </ui5-text>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+# Web Frameworks
+streamlit
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Environment & Configuration
+python-dotenv
+
+# Document Processing
+PyPDF2
+python-docx
+pandas
+openpyxl
+python-pptx
+
+# HTTP Requests
+requests
+
+# SAP Integration
+generative-ai-hub-sdk
+hana-ml
+hdbcli

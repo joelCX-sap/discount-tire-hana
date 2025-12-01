@@ -1,0 +1,23 @@
+.rag-documents-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+#file-upload {
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+#file-upload:hover {
+  border-color: #1976d2 !important;
+  background-color: #f5f5f5;
+}
+
+.download-doc-btn {
+  transition: transform 0.2s ease;
+}
+
+.download-doc-btn:hover {
+  transform: scale(1.05);
+}
